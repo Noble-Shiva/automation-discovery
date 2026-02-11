@@ -1,4 +1,4 @@
-# 🤖 Automation Discovery
+# Automation Discovery
 
 **Scan your workspace. Discover what to automate. Enable with permission.**
 
@@ -8,7 +8,7 @@
 
 ## What It Does
 
-This skill scans your OpenClaw workspace and **discovers personalized automation opportunities** based on your actual content — not generic templates.
+This skill scans your OpenClaw workspace `!./openclaw/workspace` and **discovers personalized automation opportunities** based on your actual content — not generic templates.
 
 **The magic:** Groups are **emergent**, not hardcoded. Different users get different recommendations based on their workspace.
 
@@ -35,21 +35,24 @@ For a workspace with trading notes, competitors research, and projects:
     {
       "id": "trading_markets",
       "name": "Trading & Markets",
-      "emoji": "📊",
       "items": [],
       "evidence": { "score": 13, "matched_keywords": ["trade", "stocks", "options"] }
     },
     {
       "id": "competitors",
       "name": "Competitor Intelligence", 
-      "emoji": "🔍",
-      "items": ["MyClaw.ai", "Team9.ai"],
+      "items": ["SimpleClaw.com", "StartClaw.com"],
       "evidence": { "score": 6, "matched_keywords": ["competitor", "rival"] }
+    },
+    {
+      "id": "research",
+      "name": "Research", 
+      "items": ["x.com/article-a7682", "x.com/article-a7682", "medium.com/7asqr"],
+      "evidence": { "score": 6, "matched_keywords": ["research", "nuclear"] }
     },
     {
       "id": "system_maintenance",
       "name": "System & Maintenance",
-      "emoji": "🔋",
       "items": [
         { "id": "battery_monitor", "status": "active" },
         { "id": "daily_briefing", "status": "suggested" }
@@ -58,13 +61,13 @@ For a workspace with trading notes, competitors research, and projects:
   ]
 }
 
-**🤖 Automation Discovery**
+** Automation Discovery**
 
 | Group | Items | Action |
 |-------|-------|--------|
-| 📊 Trading & Markets | — | ☐ Enable? |
-| 🔍 Competitor Intelligence | MyClaw.ai, Team9.ai | ☐ Enable? |
-| 🔋 System & Maintenance | ✅ Battery Monitor, ☐ Daily Briefing | — |
+|  Trading & Markets | — | ☐ Enable? |
+|  Competitor Intelligence | MyClaw.ai, Team9.ai | ☐ Enable? |
+|  System & Maintenance |  Battery Monitor, ☐ Daily Briefing | — |
 
 *3 groups detected*
 ```
@@ -74,9 +77,9 @@ For a **content creator's** workspace, they might see:
 ```
 | Group | Items | Action |
 |-------|-------|--------|
-| ✍️ Content Pipeline | blog-posts, drafts | ☐ Enable? |
-| 📱 Social Media | twitter-scheduler | ☐ Enable? |
-| 🔋 System & Maintenance | ☐ Daily Briefing | ☐ Enable? |
+|  Content Pipeline | blog-posts, drafts | ☐ Enable? |
+|  Social Media | twitter-scheduler | ☐ Enable? |
+|  System & Maintenance | ☐ Daily Briefing | ☐ Enable? |
 ```
 
 **Same skill, completely different results** — because groups emerge from YOUR data.
@@ -95,19 +98,21 @@ Reads your workspace:
 
 Outputs JSON with themes and signals.
 
+Doesn't read confidential data like `tokens`, `passwords`, `auth-profiles`, `openclaw.json`
+
 ### 2. Cluster (`cluster-themes.py`)
 
 Takes scan output and clusters into **3-6 emergent groups**:
 
 | Category | Detected From |
 |----------|---------------|
-| 📊 Trading & Markets | trade, stocks, options, portfolio |
-| ✍️ Content Pipeline | blog, content, draft, publish |
-| 🔍 Competitor Intelligence | competitor, rival, vs, watchlist |
-| 📦 Product Development | spec, roadmap, feature, PR |
-| 📱 Social Media | twitter, linkedin, engagement |
-| 💪 Health & Fitness | workout, gym, health, steps |
-| 🔋 System & Maintenance | **Always included** |
+|  Trading & Markets | trade, stocks, options, portfolio |
+|  Content Pipeline | blog, content, draft, publish |
+|  Competitor Intelligence | competitor, rival, vs, watchlist |
+|  Product Development | spec, roadmap, feature, PR |
+|  Social Media | twitter, linkedin, engagement |
+|  Health & Fitness | workout, gym, health, steps |
+|  System & Maintenance | **Always included** |
 
 Groups only appear if keywords are detected in YOUR workspace.
 
@@ -202,7 +207,7 @@ automation-discovery/
 
 ## Installation
 
-### From ClawHub
+### From ClawHub 
 ```
 clawhub install automation-discovery
 ```
